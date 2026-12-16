@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="奶词">
+    <meta name="theme-color" content="#1E5B4B">
+    <meta name="format-detection" content="telephone=no">
+    <title>奶词</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+    <link rel="icon" type="image/png" href="assets/images/icon-192.png">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+    <header id="topbar">
+        <span class="brand">奶词</span>
+        <span class="star">✦</span>
+        <span class="coins"><span id="coinCount">0</span> 金币</span>
+    </header>
+    <main id="main"></main>
+    <nav id="nav">
+        <button type="button" data-screen="home" class="active">营地</button>
+        <button type="button" data-screen="lesson">学词</button>
+        <button type="button" data-screen="pet">宠物</button>
+        <button type="button" data-screen="battle">对战</button>
+    </nav>
+</div>
+<div id="toast"></div>
+<div id="modal" class="hidden"><img id="modalImg" alt="奶蛙家族奖励海报"></div>
+<script src="app.js"></script>
+</body>
+</html>

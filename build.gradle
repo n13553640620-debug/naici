@@ -1,0 +1,39 @@
+buildscript {
+    repositories {
+        maven { url 'https://maven.aliyun.com/repository/google' }
+        maven { url 'https://maven.aliyun.com/repository/central' }
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:7.4.2'
+    }
+}
+
+def cheat = project.hasProperty('cheat') && project.property('cheat').toString() == 'true'
+
+apply plugin: 'com.android.application'
+
+android {
+    namespace 'com.example.wordgrove'
+    compileSdkVersion 33
+
+    defaultConfig {
+        applicationId "com.example.wordgrove"
+        minSdkVersion 24
+        targetSdkVersion 33
+        versionCode 1
+        versionName "0.1"
+        buildConfigField "int", "INITIAL_MILK", cheat ? "999" : "0"
+        manifestPlaceholders = [appLabel: cheat ? "奶词(破解版)" : "奶词"]
+        if (cheat) {
+            applicationIdSuffix ".cheat"
+            versionNameSuffix "-cheat"
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
